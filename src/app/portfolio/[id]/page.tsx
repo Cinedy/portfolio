@@ -6,7 +6,7 @@ import { PillList } from '@/components/common/Pill';
 import styles from './page.module.css';
 
 interface Props {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }
 
 function findProject(id: string) {
@@ -19,15 +19,17 @@ export function generateStaticParams() {
 
 export const dynamicParams = false;
 
-export function generateMetadata({ params }: Props) {
-  const project = findProject(params.id);
+export async function generateMetadata({ params }: Props) {
+  const { id } = await params;
+  const project = findProject(id);
   return {
     title: project ? `${project.title} — Silje Melling Strandkleiv` : 'Project not found',
   };
 }
 
-export default function ProjectPage({ params }: Props) {
-  const project = findProject(params.id);
+export default async function ProjectPage({ params }: Props) {
+  const { id } = await params;
+  const project = findProject(id);
   if (!project || !project.details) notFound();
 
   const { tagline, timeline, role, overview, sections, tools, skills } = project.details;
