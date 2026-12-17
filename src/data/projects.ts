@@ -13,9 +13,122 @@ export interface Project {
   tags: ProjectTag[];
   status: ProjectStatus;
   featured: boolean;
+  /** Optional long-form content. Projects with details get their own page at /portfolio/[id]. */
+  details?: ProjectDetails;
+}
+
+export interface ProjectSection {
+  heading: string;
+  points: string[];
+}
+
+export interface ProjectDetails {
+  tagline?: string;
+  timeline?: string;
+  role?: string;
+  overview: string[];
+  sections: ProjectSection[];
+  tools: string[];
+  skills: string[];
 }
 
 export const projects: Project[] = [
+  {
+    id: 'familieplanleggeren',
+    title: 'Familieplanleggeren: a family planner app',
+    description:
+      'One shared app for the family\'s calendar, grocery list, to-dos and dinners, built to replace paid apps like Cozi. Used daily by my own family.',
+    tags: [
+      { label: 'Next.js', variant: 'tool' },
+      { label: 'TypeScript', variant: 'tool' },
+      { label: 'Full-stack Development', variant: 'skill' },
+      { label: 'Product Thinking', variant: 'skill' },
+    ],
+    status: 'Live',
+    featured: true,
+    details: {
+      tagline:
+        'One shared app for the family\'s calendar, grocery list, to-dos and dinners, built to replace paid apps like Cozi.',
+      timeline: 'May 2026 – present',
+      role: 'Solo: design, build, deployment and user testing',
+      overview: [
+        'I built and run a family planner for my own household. It replaces paid apps like Cozi and OurHome, and brings a shared calendar, a grocery list, to-dos and a weekly dinner plan with recipes into one place.',
+        'It is made for iPhone first. You install it on the home screen and it feels like a native app. The interface is in Norwegian and all times are in Oslo time.',
+      ],
+      sections: [
+        {
+          heading: 'Works offline, syncs in the background',
+          points: [
+            'Every change shows on the phone straight away, with or without a connection.',
+            'Changes sync with the rest of the family in the background.',
+            'Installs on the home screen as a progressive web app.',
+          ],
+        },
+        {
+          heading: 'Smart grocery and dinner planning',
+          points: [
+            'The ingredients from one dinner, or a whole week, go onto the grocery list in one tap, skipping basics you always have at home.',
+            'The grocery list is sorted by section in the family\'s own store order, and learns as you use it.',
+            'Dinners can be dragged between days.',
+          ],
+        },
+        {
+          heading: 'A calendar that handles real family life',
+          points: [
+            'Repeating events: every N days, weeks, months or years.',
+            'Events that span several days.',
+            'Editing a single occurrence of a repeating event.',
+            'A list view and a filter by family member.',
+          ],
+        },
+        {
+          heading: 'Family access',
+          points: [
+            'Family members join through a share link and sign in with Google.',
+          ],
+        },
+        {
+          heading: 'How I worked',
+          points: [
+            'I ran it as a real product, with my family as the users, testing on their own phones.',
+            'I built it in phases, then did a full review covering bugs, iPhone polish, speed, tests and new features.',
+            'Still in active development.',
+          ],
+        },
+      ],
+      tools: [
+        'Next.js 16 (App Router)',
+        'React 19',
+        'TypeScript',
+        'Tailwind CSS 4',
+        'shadcn/ui (Base UI)',
+        'Prisma 7',
+        'PostgreSQL (Neon)',
+        'Auth.js v5 (Google OAuth)',
+        'Dexie / IndexedDB',
+        'Service Worker / PWA',
+        'dnd-kit',
+        'Zod',
+        'React Hook Form',
+        'rrule',
+        'date-fns-tz',
+        'Vitest',
+        'Vercel',
+        'Claude Code',
+      ],
+      skills: [
+        'Full-stack development',
+        'Product thinking',
+        'UX / mobile-first design',
+        'Offline-first architecture',
+        'Data modelling',
+        'Authentication & privacy',
+        'Testing & QA',
+        'User feedback & iteration',
+        'AI-assisted development',
+      ],
+    },
+  },
   {
     id: 'portfolio',
     title: 'This Portfolio',

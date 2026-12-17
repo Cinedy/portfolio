@@ -7,7 +7,8 @@ const sections = ['home', 'cv', 'portfolio', 'contact'] as const;
 type Section = typeof sections[number];
 
 function pathnameToSection(pathname: string): Section | null {
-    if (pathname === '/portfolio') return 'portfolio';
+    if (pathname === '/portfolio' || pathname.startsWith('/portfolio/')) return 'portfolio';
+    if (pathname === '/cv') return 'cv';
     return null;
 }
 

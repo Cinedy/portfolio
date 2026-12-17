@@ -19,6 +19,7 @@ export default function PortfolioSection() {
             description={project.description}
             tags={project.tags}
             status={project.status}
+            href={project.details ? `/portfolio/${project.id}` : undefined}
           />
         ))}
       </div>

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { ProjectStatus, ProjectTag } from '@/data/projects';
 import styles from './projectcard.module.css';
 
@@ -6,6 +7,8 @@ interface ProjectCardProps {
   description: string;
   tags: ProjectTag[];
   status: ProjectStatus;
+  /** When set, the whole card links here. */
+  href?: string;
 }
 
 const statusClassMap: Record<ProjectStatus, string> = {
@@ -14,24 +17,36 @@ const statusClassMap: Record<ProjectStatus, string> = {
   'Coming Soon': styles.badgeComingSoon,
 };
 
-export default function ProjectCard({ title, description, tags, status }: ProjectCardProps) {
-  return (
+export function StatusBadge({ status }: { status: ProjectStatus }) {
+  return <span className={`${styles.badge} ${statusClassMap[status]}`}>{status}</span>;
+}
+
+export function Pill({ label, variant }: ProjectTag) {
+  return <span className={variant === 'tool' ? styles.pillTool : styles.pill}>{label}</span>;
+}
+
+export default function ProjectCard({ title, description, tags, status, href }: ProjectCardProps) {
+  const card = (
     <article className={styles.card}>
       <div className={styles.cardHeader}>
         <h3 className={styles.title}>{title}</h3>
-        <span className={`${styles.badge} ${statusClassMap[status]}`}>{status}</span>
+        <StatusBadge status={status} />
       </div>
       <p className={styles.description}>{description}</p>
       <div className={styles.tags}>
         {tags.map(tag => (
-          <span
-            key={tag.label}
-            className={tag.variant === 'tool' ? styles.pillTool : styles.pill}
-          >
-            {tag.label}
-          </span>
+          <Pill key={tag.label} {...tag} />
         ))}
       </div>
+      {href && <span className={styles.readMore}>Read more →</span>}
     </article>
+  );
+
+  if (!href) return card;
+
+  return (
+    <Link href={href} className={styles.link}>
+      {card}
+    </Link>
   );
 }
