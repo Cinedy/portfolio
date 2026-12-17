@@ -130,6 +130,113 @@ export const projects: Project[] = [
     },
   },
   {
+    id: 'matlogg',
+    title: 'Matlogg: a food and weight tracker with AI photo estimates',
+    description:
+      'A private calorie and weight tracker for iPhone. Snap a photo of a meal and AI breaks it down into calories and macros. All data stays on the phone.',
+    tags: [
+      { label: 'React', variant: 'tool' },
+      { label: 'Claude API', variant: 'tool' },
+      { label: 'AI Integration', variant: 'skill' },
+      { label: 'Privacy by Design', variant: 'skill' },
+    ],
+    status: 'Live',
+    featured: true,
+    details: {
+      tagline:
+        'A private calorie and weight tracker for iPhone. Snap a photo of your meal and AI breaks it down into calories and macros.',
+      timeline: 'November 2026 – present',
+      role: 'Solo: design, build, deployment and testing. I use it every day.',
+      overview: [
+        'I built a food and weight tracker for my own use, because I wanted something faster and more private than the big calorie-counting apps. It tracks calories and macros (protein, carbs and fat) for each meal, plus body weight over time.',
+        'It is made for iPhone first. You install it on the home screen and it feels like a native app. The interface is in Norwegian, and dark mode is supported. The first version was ready in about a week, and new features followed over the next weeks.',
+      ],
+      sections: [
+        {
+          heading: 'AI meal estimates',
+          points: [
+            'Take a photo, write a short description, or both. Claude splits the meal into parts, such as chicken, rice and sauce, and estimates grams, calories and macros for each, with a confidence level.',
+            'It knows typical Norwegian foods and counts hidden calories like cooking fat.',
+            'You review and adjust the estimate before saving.',
+            'Structured output validated with Zod keeps the responses reliable, and the API key stays on the server behind a passcode.',
+          ],
+        },
+        {
+          heading: 'Private by design',
+          points: [
+            'All data stays on the phone: no account and no cloud database.',
+            'Backup and restore go through a JSON file in iCloud Drive.',
+            'The app reminds you when more than 7 days have passed since your last backup.',
+          ],
+        },
+        {
+          heading: 'Fast logging',
+          points: [
+            'A barcode scanner that uses the camera and looks products up in Open Food Facts.',
+            'Saved foods, recipes and fixed meals: log a regular meal again in one tap, or copy a meal from yesterday.',
+            'Any AI result can be saved as a recipe.',
+          ],
+        },
+        {
+          heading: 'Targets that adjust themselves',
+          points: [
+            'A TDEE calculator (Mifflin-St Jeor) sets calorie and macro targets from your profile, goal and pace.',
+            'The targets follow your latest weight, and switch to maintenance once your trend reaches your goal weight.',
+            'You can always override them by hand.',
+          ],
+        },
+        {
+          heading: 'Weight tracking',
+          points: [
+            'A chart with a 7-day trend line, a goal line and your current pace.',
+            'An estimated date for reaching your goal.',
+          ],
+        },
+        {
+          heading: 'Built for reliability',
+          points: [
+            'After a code review I fixed iPhone-specific issues: input zoom, share-sheet retries and photo library access.',
+            'I fixed a bug where the app went blank after new deploys. Updates now apply while the app is in the background, and screens reload safely if they fail to load.',
+            'I tested performance with 6 months of data on a CPU slowed down 4×.',
+            'Unit tests cover the nutrition math, the targets, the backups and the barcode lookups.',
+          ],
+        },
+      ],
+      tools: [
+        'React 19',
+        'TypeScript',
+        'Vite',
+        'Tailwind CSS',
+        'Dexie / IndexedDB',
+        'PWA / Service Worker',
+        'vite-plugin-pwa',
+        'Claude API',
+        'Anthropic SDK',
+        'Zod',
+        'Vercel Functions',
+        'ZXing (barcode scanning)',
+        'Open Food Facts API',
+        'Recharts',
+        'date-fns',
+        'Vitest',
+        'Claude Code',
+      ],
+      skills: [
+        'Front-end development',
+        'AI integration',
+        'LLM vision & structured output',
+        'Product thinking',
+        'UX / mobile-first design',
+        'Offline-first / local-first architecture',
+        'Privacy by design',
+        'Data modelling',
+        'Testing & QA',
+        'Performance debugging',
+        'AI-assisted development',
+      ],
+    },
+  },
+  {
     id: 'portfolio',
     title: 'This Portfolio',
     description:
