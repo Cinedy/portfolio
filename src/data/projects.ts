@@ -148,7 +148,7 @@ export const projects: Project[] = [
       timeline: 'November 2026 – present',
       role: 'Solo: design, build, deployment and testing. I use it every day.',
       overview: [
-        'I built a food and weight tracker for my own use, because I wanted something faster and more private than the big calorie-counting apps. It tracks calories and macros (protein, carbs and fat) for each meal, plus body weight over time.',
+        'I built a food and weight tracker for my own use, because I wanted something more customized for my needs. It tracks calories and macros (protein, carbs and fat) for each meal, plus body weight over time.',
         'It is made for iPhone first. You install it on the home screen and it feels like a native app. The interface is in Norwegian, and dark mode is supported. The first version was ready in about a week, and new features followed over the next weeks.',
       ],
       sections: [
