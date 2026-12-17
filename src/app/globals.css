@@ -14,12 +14,32 @@
 }
 
 * {
-    font-family: "Inter", sans-serif;
     box-sizing: border-box;
 }
 
 html {
+    font-family: var(--font-inter), "Inter", system-ui, sans-serif;
     scroll-padding-top: 80px;
+    scroll-behavior: smooth;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
 }
 
 body {
@@ -27,6 +47,5 @@ body {
     background-image: radial-gradient(circle, #CBD5E1 1px, transparent 1px);
     background-size: 28px 28px;
     margin: 0;
-    scroll-behavior: smooth;
     color: var(--color-text-main);
 }

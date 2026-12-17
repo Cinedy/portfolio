@@ -1,0 +1,32 @@
+.content {
+    display: flex;
+    padding: 60px;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 1205px;
+}
+
+.intro {
+    margin: 0 0 12px 0;
+    line-height: 1.75;
+    color: var(--color-text-muted);
+    font-size: 14px;
+    border-left: 3px solid var(--color-blue-dark);
+    padding-left: 12px;
+}
+
+.introSub {
+    margin: 0;
+    font-size: 13px;
+    color: var(--color-text-muted);
+    font-style: italic;
+    opacity: 0.8;
+}
+
+@media (max-width: 600px) {
+    .content {
+        padding: 20px;
+        gap: 20px;
+    }
+}

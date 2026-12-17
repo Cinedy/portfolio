@@ -6,9 +6,11 @@ export default function Portrait() {
       <div className={styles.container}>
         <Image
             src="/Headshot.jpg"
-            width={412.5}
+            width={413}
             height={510}
-            alt="picture"
+            alt="Portrait of Silje Melling Strandkleiv"
+            sizes="(max-width: 768px) 260px, 380px"
+            priority
         />
         <div className={styles.gradient}></div>
       </div>

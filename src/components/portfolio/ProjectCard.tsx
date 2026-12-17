@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { ProjectStatus, ProjectTag } from '@/data/projects';
+import type { ProjectStatus, ProjectTag } from '@/data/projects';
+import { Pill } from '@/components/common/Pill';
 import styles from './projectcard.module.css';
 
 interface ProjectCardProps {
@@ -19,10 +20,6 @@ const statusClassMap: Record<ProjectStatus, string> = {
 
 export function StatusBadge({ status }: { status: ProjectStatus }) {
   return <span className={`${styles.badge} ${statusClassMap[status]}`}>{status}</span>;
-}
-
-export function Pill({ label, variant }: ProjectTag) {
-  return <span className={variant === 'tool' ? styles.pillTool : styles.pill}>{label}</span>;
 }
 
 export default function ProjectCard({ title, description, tags, status, href }: ProjectCardProps) {

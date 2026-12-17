@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { projects } from '@/data/projects';
-import { Pill, StatusBadge } from '@/components/portfolio/ProjectCard';
+import { StatusBadge } from '@/components/portfolio/ProjectCard';
+import { PillList } from '@/components/common/Pill';
 import styles from './page.module.css';
 
 interface Props {
@@ -84,19 +85,11 @@ export default function ProjectPage({ params }: Props) {
         <aside className={styles.sidebar}>
           <div className={styles.box}>
             <h2 className={styles.boxHeading}>Tools</h2>
-            <div className={styles.pills}>
-              {tools.map(tool => (
-                <Pill key={tool} label={tool} variant="tool" />
-              ))}
-            </div>
+            <PillList labels={tools} variant="tool" />
           </div>
           <div className={styles.box}>
             <h2 className={styles.boxHeading}>Skills</h2>
-            <div className={styles.pills}>
-              {skills.map(skill => (
-                <Pill key={skill} label={skill} variant="skill" />
-              ))}
-            </div>
+            <PillList labels={skills} variant="skill" />
           </div>
         </aside>
       </div>

@@ -154,12 +154,6 @@
   margin: 0 0 16px 0;
 }
 
-.pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
 @media (max-width: 900px) {
   .page {
     padding: 32px 24px 60px 24px;

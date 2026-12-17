@@ -24,8 +24,8 @@ export default function PortfolioSection() {
         ))}
       </div>
       <div className={styles.cta}>
-        <Link href="/portfolio">
-          <button className={styles.secondaryBtn}>View all projects</button>
+        <Link href="/portfolio" className={styles.secondaryBtn}>
+          View all projects
         </Link>
       </div>
     </section>

@@ -3,8 +3,14 @@ import styles from "./menu.module.css";
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 
-const sections = ['home', 'cv', 'portfolio', 'contact'] as const;
-type Section = typeof sections[number];
+const links = [
+    { id: 'home', label: 'Home' },
+    { id: 'cv', label: 'CV' },
+    { id: 'portfolio', label: 'Portfolio' },
+    { id: 'contact', label: 'Contact Info' },
+] as const;
+type Section = typeof links[number]['id'];
+const sections: readonly Section[] = links.map(link => link.id);
 
 function pathnameToSection(pathname: string): Section | null {
     if (pathname === '/portfolio' || pathname.startsWith('/portfolio/')) return 'portfolio';
@@ -46,11 +52,17 @@ export default function Menu() {
     const prefix = pathname === '/' ? '' : '/';
 
     return (
-      <nav className={styles.container}>
-        <a href={`${prefix}#home`} className={`${styles.menuButton} ${active === 'home' ? styles.active : ''}`}>Home</a>
-        <a href={`${prefix}#cv`} className={`${styles.menuButton} ${active === 'cv' ? styles.active : ''}`}>CV</a>
-        <a href={`${prefix}#portfolio`} className={`${styles.menuButton} ${active === 'portfolio' ? styles.active : ''}`}>Portfolio</a>
-        <a href={`${prefix}#contact`} className={`${styles.menuButton} ${active === 'contact' ? styles.active : ''}`}>Contact Info</a>
+      <nav className={styles.container} aria-label="Main">
+        {links.map(({ id, label }) => (
+          <a
+            key={id}
+            href={`${prefix}#${id}`}
+            className={`${styles.menuButton} ${active === id ? styles.active : ''}`}
+            aria-current={active === id ? 'location' : undefined}
+          >
+            {label}
+          </a>
+        ))}
       </nav>
     );
 }
