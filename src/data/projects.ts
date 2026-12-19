@@ -237,10 +237,10 @@ export const projects: Project[] = [
     },
   },
   {
-    id: 'portfolio',
+    id: 'this-portfolio',
     title: 'This Portfolio',
     description:
-      'A personal portfolio site built from scratch with Next.js and TypeScript. Designed with a custom CSS system using CSS variables and CSS Modules — no frameworks, no utility classes.',
+      'My personal site, built from scratch with Next.js and TypeScript and a hand-made CSS system. Every project gets its own page, generated from one data file.',
     tags: [
       { label: 'Next.js', variant: 'tool' },
       { label: 'TypeScript', variant: 'tool' },
@@ -249,6 +249,72 @@ export const projects: Project[] = [
     ],
     status: 'Live',
     featured: true,
+    details: {
+      tagline:
+        'My personal portfolio, built from scratch with Next.js and TypeScript and a CSS system I designed myself.',
+      timeline: 'September 2024 – present',
+      role: 'Solo: design, build and deployment',
+      overview: [
+        'This is the site you are on: where I present my CV, my projects and how to get in touch. I built it from scratch with Next.js and TypeScript, and designed every part of it myself.',
+        'I started it in September 2024, gave it a full redesign in February 2026, and keep improving it as I add new projects.',
+      ],
+      sections: [
+        {
+          heading: 'A design system without frameworks',
+          points: [
+            'Colours, corner radii and transitions are defined once as CSS variables and reused everywhere.',
+            'Each component has its own CSS Module: no UI library and no utility classes.',
+            'Layouts adapt from wide screens down to phones.',
+          ],
+        },
+        {
+          heading: 'Content driven by data',
+          points: [
+            'Every project lives in one data file. The cards on the home and portfolio pages are generated from it.',
+            'Projects with more to tell automatically get their own page, built as static HTML when the site is deployed.',
+            'The CV is one component, shared by the home page and the CV page.',
+          ],
+        },
+        {
+          heading: 'Accessible and fast',
+          points: [
+            'Real alt text, navigation marked up for screen readers, and proper links instead of buttons inside links.',
+            'Smooth scrolling that turns itself off for visitors who prefer reduced motion.',
+            'The menu highlights the section you are reading as you scroll.',
+            'Every page is pre-built, and the font is loaded through Next.js for fast first paint.',
+          ],
+        },
+        {
+          heading: 'Kept up to date',
+          points: [
+            'In December 2026 I upgraded from Next.js 14 to 16 and from React 18 to 19, bringing known security vulnerabilities down to zero.',
+            'I moved the builds to Node.js 26 when Vercel stopped supporting Node.js 20.',
+            'Every push to GitHub deploys automatically to Vercel, at silje.dev.',
+          ],
+        },
+      ],
+      tools: [
+        'Next.js 16 (App Router)',
+        'React 19',
+        'TypeScript',
+        'CSS Modules',
+        'CSS custom properties',
+        'next/font',
+        'ESLint 9',
+        'Vercel',
+        'Git & GitHub',
+        'Claude Code',
+      ],
+      skills: [
+        'Front-end development',
+        'Web design',
+        'Responsive design',
+        'Accessibility',
+        'Content modelling',
+        'Maintenance & upgrades',
+        'AI-assisted development',
+      ],
+    },
   },
   {
     id: 'ai-chatbot',
